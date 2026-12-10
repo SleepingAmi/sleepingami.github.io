@@ -1,23 +1,17 @@
 /* idk I got bored and decided to remake most of the site one tuesday afternoon */
+/* then proceeded to remake it countless times just because */
 :root {
-    --base: #1e1e2e;
-    --mantle: #181825;
-    --crust: #11111b;
-    --text: #cdd6f4;
-    --headers: #a6adc8;
-    --links: #89b4fa;
-    --overlay: #7f849c;
-    --overlay-hover: rgba(147, 153, 178, 0.2);
-    --base-light: #eff1f5;
-    --mantle-light: #e6e9ef;
-    --crust-light: #dce0e8;
-    --text-light: #4c4f69;
-    --headers-light: #6c6f85;
-    --links-light: #1e66f5;
-    --overlay-light: #8c8fa1;
-    --overlay-light-hover: rgb(124, 127, 147);
-    --yellow: #df8e1d;
-    --yellow-alt: #f9e2af;
+    --background-primary: #04050a;
+    --background-secondary: #12121d;
+    --background-tertiary: #202023;
+    --background-highlight: #30303f;
+    --accent-primary: #6c76ce;
+    --accent-secondary: #8086d4;
+    --accent-tertiary: #5667c7;
+    --accent-highlight: #9397da;
+    --text-primary: #ffffff;
+    --text-secondary: #d7d9e0;
+    --text-tertiary: #12121f;
 }
 
 body {
@@ -25,39 +19,21 @@ body {
     text-rendering: optimizeLegibility;
     line-height: 1.6;
     margin: 30px 10px;
-    background: var(--base);
-    color: var(--text);
+    background: var(--background-primary);
+    color: var(--text-secondary);
     transition: background 0.3s ease, color 0.3s ease;
 }
 
 .fakeout {
     padding: 1rem;
-    background: var(--crust);
+    background: var(--background-secondary);
     border-radius: 8px;
-    box-shadow: 0 0 20px var(--mantle);
-    color: var(--text);
+    box-shadow: 0 0 20px var(--background-tertiary);
+    color: var(--text-secondary);
     max-width: 920px;
     margin-left: auto;
     margin-right: auto;
     margin-top: 3rem;
-}
-
-.lighter-theme {
-  background: var(--base-light);
-}
-
-.light-theme {
-    background: var(--base-light);
-    color: var(--text-light);
-}
-
-.light-theme header, .light-theme h1, .light-theme h2 {
-    color: var(--headers-light);
-    text-shadow: 0 0 3px var(--overlay-light);
-}
-
-.light-theme a {
-    color: var(--links-light);
 }
 
 header, h1, h2 {
@@ -65,8 +41,8 @@ header, h1, h2 {
 }
 
 header, h1, h2 {
-    color: var(--headers);
-    text-shadow: 0 0 3px var(--overlay-hover);
+    color: var(--text-primary);
+    text-shadow: 0 0 3px var(--background-highlight-hover);
 }
 
 p {
@@ -87,7 +63,9 @@ p {
 }
 
 .projectos li {
-    background: var(--overlay);
+    background: var(--accent-secondary);
+    color: var(--text-tertiary);
+    font-weight: 600;
     padding: 15px;
     border-radius: 5px;
     margin: 0 0 20px;
@@ -99,84 +77,16 @@ p {
 }
 
 .projectos li:hover {
-    background: var(--overlay-hover);
-}
-
-.light-theme .projectos li {
-    background: var(--overlay-light);
-}
-
-.light-theme .projectos li:hover {
-    background: var(--overlay-hover);
+    background: var(--accent-primary);
 }
 
 a {
     text-decoration: none;
-    color: var(--links);
+    color: var(--accent-tertiary);
 }
 
 a:hover {
     text-decoration: underline;
-}
-
-.toggrealheader {
-    width: 100%;
-    border-bottom: 1.5px solid var(--mantle-light);
-    position: fixed;
-    top: 0px;
-    left: 0;
-    backdrop-filter: blur(10px);
-    height: 33px;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.1));
-    z-index: 1;
-}
-
-.lighter-theme .toggrealheader {
-    border-bottom: 1.5px solid var(--mantle);
-}
-
-.toggle-theme-container {
-    position: fixed;
-    top: 2px;
-    right: 32px;
-    display: flex;
-    align-items: center;
-}
-
-.toggle-theme {
-    background: var(--yellow-alt);
-    border: none;
-    border-radius: 20px;
-    width: 50px;
-    height: 25px;
-    margin-left: 10px;
-    margin-right: 10px;
-    cursor: pointer;
-    outline: none;
-    overflow: hidden;
-    transition: background 0.3s ease;
-}
-
-.toggle-theme .slider {
-    position: relative;
-    width: 200%;
-    height: 100%;
-    border-radius: 20px;
-    background: var(--overlay-light-hover);
-    transition: transform 0.3s ease;
-}
-
-.toggle-theme .slider:before {
-    content: '';
-    position: absolute;
-    width: 55%;
-    height: 100%;
-    /*background: #2c3e50;*/
-    transition: transform 0.3s ease;
-}
-
-.light-theme .toggle-theme .slider:before {
-    transform: translateX(100%);
 }
 
 summary {
@@ -236,12 +146,17 @@ summary {
 }
 
 .post {
-    cursor: default;
-    background: var(--crust);
+    background: color-mix(in srgb, var(--text-secondary) 12%, transparent);
+    backdrop-filter: blur(8px) url(#switcher) saturate(150%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) calc(0.3 * 10%), transparent), inset 1.8px 3px 0px -2px color-mix(in srgb, var(--text-primary) calc(0.3 * 90%), transparent), inset -2px -2px 0px -2px color-mix(in srgb, var(--text-primary) calc(0.3 * 80%), transparent), inset -3px -8px 1px -6px color-mix(in srgb, var(--text-primary) calc(0.3 * 60%), transparent), inset -0.3px -1px 4px 0px color-mix(in srgb, var(--background-primary) calc(2 * 12%), transparent), inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--background-primary) calc(2 * 20%), transparent), inset 0px 3px 4px -2px color-mix(in srgb, var(--background-primary) calc(2 * 20%), transparent), inset 2px -6.5px 1px -4px color-mix(in srgb, var(--background-primary) calc(2 * 10%), transparent), 0px 1px 5px 0px color-mix(in srgb, var(--background-primary) calc(2 * 10%), transparent), 0px 6px 16px 0px color-mix(in srgb, var(--background-primary) calc(2 * 8%), transparent);
     padding: 10px;
     border-radius: 8px;
     text-align: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.post:hover {
+    transform: translateY(-5px);
 }
 
 .post img {
