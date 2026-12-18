@@ -27,7 +27,7 @@
         </div>
         <div style="text-align: center;">
             <p style="margin-bottom: 0px;">Inspired by <a href="https://tallerthanshort.is-a.dev/myanimelist/" target="_blank" rel="noopener noreferrer">TallerThanShort's beautiful anime watch list</a>.</p>
-            <p style="margin-top: 0px; margin-bottom: 0px;">This section of the site serves a full response with no cache; each page load requests <i>all</i> the posts from the <a href="https://hydraulisc.net/user/24" target="_blank" rel="noopener noreferrer">Hydraulisc Account</a>.</p>
+            <p style="margin-top: 0px; margin-bottom: 0px;">This section of the site serves a full response with no cache; each page load requests <i>the latest 50 posts</i> from the <a href="https://hydraulisc.net/user/24" target="_blank" rel="noopener noreferrer">Hydraulisc Account</a>.</p>
             <p style="margin-top: 0px; font-size: small;">Yes, this site interacts with the Hydraulisc API to fetch the anime I've watched and display them!</p>
         </div>
         <div id="grid">Loading...</div>
@@ -38,7 +38,7 @@
         </div>
     </div>
     <script>
-    fetch('https://hydraulisc.net/api/24/posts')
+    fetch('https://hydraulisc.net/api/24/posts/50')
         .then(res => {
             if (!res.ok) throw new Error('Failed to fetch posts');
             return res.json();
